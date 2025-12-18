@@ -29,9 +29,10 @@ async function getAdminFromSession() {
 
 export async function PUT(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
+    const { id } = await params
     const admin = await getAdminFromSession()
     if (!admin) {
       return NextResponse.json(
@@ -44,7 +45,7 @@ export async function PUT(
     const validatedData = anuncioUpdateSchema.parse(body)
 
     const anuncio = await db.anuncio.update({
-      where: { id: params.id },
+      where: { id },
       data: validatedData
     })
 
@@ -55,7 +56,7 @@ export async function PUT(
   } catch (error) {
     if (error instanceof z.ZodError) {
       return NextResponse.json(
-        { error: 'Dados inválidos', details: error.errors },
+        { error: 'Dados inválidos', details: error.issues },
         { status: 400 }
       )
     }
@@ -70,9 +71,10 @@ export async function PUT(
 
 export async function DELETE(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
+    const { id } = await params
     const admin = await getAdminFromSession()
     if (!admin) {
       return NextResponse.json(
@@ -82,7 +84,7 @@ export async function DELETE(
     }
 
     await db.anuncio.delete({
-      where: { id: params.id }
+      where: { id }
     })
 
     return NextResponse.json({

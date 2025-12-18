@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import bcrypt from 'bcryptjs'
+import * as bcrypt from 'bcryptjs'
 import { db } from '@/lib/db'
 import { cookies } from 'next/headers'
 

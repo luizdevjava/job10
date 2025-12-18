@@ -137,6 +137,20 @@ No dashboard da Vercel, adicione as variáveis de ambiente:
 vercel --prod
 ```
 
+### ⚠️ Solução de Problemas Comuns
+
+#### Erro de Build
+- Verifique se `DATABASE_URL` está configurada corretamente
+- Confirme que as tabelas existem no banco Neon
+- O projeto já está configurado sem `output: "standalone"`
+
+#### Warning Edge Runtime
+Este warning é normal e não afeta o funcionamento:
+```
+A Node.js API is used (setImmediate at line: 11) which is not supported in Edge Runtime.
+```
+O Prisma Client funciona normalmente no Node.js runtime da Vercel.
+
 ## 📁 Estrutura do Projeto
 
 ```
